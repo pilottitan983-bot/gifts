@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Special Gift For You ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg, #ffb6c9, #ffe0ec, #ffc4da);
+    text-align: center;
+    color: #a12656;
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 8px white;
+}
+
+.subtitle {
+    font-size: 19px;
+    margin-bottom: 45px;
+}
+
+/* Gift box */
+.gift {
+    position: relative;
+    width: 160px;
+    height: 130px;
+    background: #e83e75;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 12px 30px #c94b7a66;
+    transition: transform 0.4s;
+}
+
+.gift:hover {
+    transform: scale(1.08);
+}
+
+.gift::before {
+    content: "";
+    position: absolute;
+    width: 30px;
+    height: 130px;
+    background: #ffcf5c;
+    left: 65px;
+}
+
+.lid {
+    position: absolute;
+    width: 180px;
+    height: 35px;
+    background: #ff6092;
+    left: -10px;
+    top: -30px;
+    border-radius: 8px;
+    transition: 1s;
+    z-index: 2;
+}
+
+.lid::before {
+    content: "";
+    position: absolute;
+    width: 30px;
+    height: 35px;
+    background: #ffcf5c;
+    left: 75px;
+}
+
+.bow {
+    position: absolute;
+    top: -65px;
+    left: 55px;
+    width: 50px;
+    height: 35px;
+    border: 10px solid #ffcf5c;
+    border-radius: 50%;
+}
+
+.gift.open .lid {
+    transform: translateY(-100px) rotate(-20deg);
+}
+
+/* Message card */
+.message {
+    display: none;
+    max-width: 500px;
+    margin-top: 35px;
+    padding: 30px;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.88);
+    box-shadow: 0 10px 35px #bb477766;
+    animation: appear 1.2s ease;
+}
+
+.message h2 {
+    color: #e83e75;
+    margin-bottom: 20px;
+}
+
+.message p {
+    font-size: 19px;
+    line-height: 1.8;
+}
+
+.rose {
+    font-size: 65px;
+    margin: 15px;
+}
+
+button {
+    border: none;
+    padding: 14px 28px;
+    margin-top: 25px;
+    background: #e83e75;
+    color: white;
+    border-radius: 30px;
+    font-size: 17px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px #e83e7566;
+}
+
+button:hover {
+    background: #bd2458;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 24px;
+    pointer-events: none;
+    animation: float 6s linear forwards;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.small {
+    margin-top: 35px;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Hey Beautiful! ❤️</h1>
+    <p class="subtitle">
+        I have a little surprise just for you...
+    </p>
+
+    <div class="gift" id="gift" onclick="openGift()">
+        <div class="lid"></div>
+        <div class="bow"></div>
+    </div>
+
+    <p style="margin-top:25px" id="hint">
+        🎁 Click the gift box to open your surprise!
+    </p>
+
+    <div class="message" id="message">
+
+        <div class="rose">🌹💗🌹</div>
+
+        <h2>A Little Message For You</h2>
+
+        <p>
+            You are someone truly special.
+            Your smile makes ordinary moments beautiful,
+            and your presence makes everything brighter.
+            <br><br>
+            I made this little gift just to remind you
+            how amazing you are.
+            <br><br>
+            Keep smiling, keep shining,
+            and never forget how wonderful you are. ❤️
+        </p>
+
+        <div class="rose">🧸💐💕</div>
+
+        <h2>With Lots of Love ❤️</h2>
+
+        <p>Someone who wanted to make you smile.</p>
+
+        <button onclick="showLove()">
+            One More Surprise 💝
+        </button>
+
+        <p id="extra" style="display:none; margin-top:20px;">
+            You deserve all the happiness in the world! 💖
+        </p>
+
+    </div>
+
+    <p class="small">Made with ❤️ just for you</p>
+
+</div>
+
+<script>
+function openGift() {
+    document.getElementById("gift").classList.add("open");
+
+    document.getElementById("message").style.display = "block";
+
+    document.getElementById("hint").innerHTML =
+        "✨ Your surprise is here! ✨";
+
+    document.getElementById("gift").onclick = null;
+
+    createHearts();
+}
+
+function showLove() {
+    document.getElementById("extra").style.display = "block";
+    createHearts();
+}
+
+function createHearts() {
+    for (let i = 0; i < 25; i++) {
+        let heart = document.createElement("div");
+
+        heart.className = "heart";
+        heart.innerHTML = ["❤️","💗","💕","🌸","💖"][
+            Math.floor(Math.random() * 5)
+        ];
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration =
+            (3 + Math.random() * 4) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 7000);
+    }
+}
+</script>
+
+</body>
+</html>
